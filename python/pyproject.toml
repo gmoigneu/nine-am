@@ -1,0 +1,23 @@
+[project]
+name = "nineam"
+version = "1.0.0"
+description = "The 9am digest: a silent DST bug, shipped twice, caught once"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# DTZ is the gate this repo exists to demonstrate: naive datetimes are a build failure.
+# `make lint` runs it on everything except nineam/naive.py (the museum exhibit);
+# `make gate` runs it ON naive.py to show the gate catching the original sin.
+select = ["E", "F", "DTZ"]
+
+[tool.ruff.lint.per-file-ignores]
+# The shipped unit suite predates the gate and is kept verbatim: its naive
+# datetimes are part of the exhibit (the gate would have flagged them too).
+"tests/unit/*" = ["DTZ"]

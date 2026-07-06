@@ -1,0 +1,29 @@
+{
+  "name": "nineam",
+  "version": "1.0.0",
+  "description": "The 9am digest: a silent DST bug, shipped twice, caught once",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "unit": "vitest run test/unit",
+    "validate": "SCHEDULER=fixed vitest run test/validation",
+    "validate:naive": "SCHEDULER=naive vitest run test/validation/year.test.ts",
+    "lint": "eslint src test",
+    "gate": "eslint --config eslint.gate.config.mjs src/naive.ts",
+    "typecheck": "tsc --noEmit",
+    "simulate": "tsx src/simulate.ts --scheduler naive",
+    "simulate:fixed": "tsx src/simulate.ts --scheduler fixed"
+  },
+  "dependencies": {
+    "@js-temporal/polyfill": "^0.5.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.0",
+    "eslint": "^9.0.0",
+    "fast-check": "^4.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^3.0.0"
+  }
+}
